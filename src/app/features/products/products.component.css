@@ -1,0 +1,6 @@
+.my-pagination ::ng-deep .ngx-pagination .current {
+    background-color: green;
+    border-radius: 50%;
+
+
+}

@@ -1,0 +1,153 @@
+<section
+    class="max-w-xl mx-auto mt-16 p-8 bg-white border border-gray-200 rounded-2xl shadow-xl dark:bg-gray-800 dark:border-gray-700">
+
+    <div class="mb-8 text-center">
+        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">
+            Create <span class="text-green-600">Account</span>
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-2">Join us today! Please enter your details.</p>
+    </div>
+
+    <form class="space-y-5" [formGroup]="registerForm" (ngSubmit)="submitRegisterForm()">
+        <div>
+            <label for="Name" class="main-label">Full Name</label>
+            <div class="relative">
+                <input formControlName="name" type="text" id="Name" class="main-input" placeholder="John Doe"
+                    required />
+
+                @if( registerForm.get('name')?.errors && registerForm.get('name')?.touched ){
+                <div class="flex px-3 py-2 mt-0.5 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                        <ul class="list-disc list-inside">
+                            @if( registerForm.get('name')?.getError('required')){
+                            <li>Name input is required</li>
+                            }
+                            @else if( registerForm.get('name')?.getError('minlength') ){
+                            <li>Name input should be more than or equal 3 characters</li>
+                            }
+                            @else if( registerForm.get('name')?.getError('maxlength') ){
+                            <li>Name input should be less than or equal 20 characters</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <div>
+            <label for="email" class="main-label">Email Address</label>
+            <input formControlName="email" type="email" id="email" class="main-input" placeholder="name@company.com"
+                required />
+
+            @if( registerForm.get('email')?.errors && registerForm.get('email')?.touched ) {
+            <div class="flex px-3 py-2 mt-0.5 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-1.5 list-disc list-inside">
+                        @if(registerForm.get('email')?.getError('required')) {
+                        <li>Email input is required</li>
+                        }
+                        @if ( registerForm.get('email')?.getError('email') ){
+                        <li>Please enter valid email address</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            }
+        </div>
+
+        <div class="grid md:grid-cols-2 md:gap-4">
+            <div>
+                <label for="password" class="main-label">Password</label>
+                <input formControlName="password" type="password" id="password" class="main-input"
+                    placeholder="••••••••" required />
+
+                @if( registerForm.get('password')?.errors && registerForm.get('password')?.touched ) {
+                <div class="flex px-3 py-2 mt-0.5 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                        <ul class="mt-1.5 list-disc list-inside">
+                            @if(registerForm.get('password')?.getError('required')) {
+                            <li>Password input is required</li>
+                            }
+                            @if ( registerForm.get('password')?.getError('pattern') ){
+                            <li>Password is not valid</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                }
+            </div>
+
+            <div>
+                <label for="rePassword" class="main-label">Confirm Password</label>
+                <input formControlName="rePassword" type="password" id="rePassword" class="main-input"
+                    placeholder="••••••••" required />
+
+                @if( registerForm.get('rePassword')?.errors && registerForm.get('rePassword')?.touched ) {
+                <div class="flex px-3 py-2 mt-0.5 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                        <ul class="mt-1.5 list-disc list-inside">
+                            @if(registerForm.get('rePassword')?.getError('required')) {
+                            <li>rePassword input is required</li>
+                            }
+                            @if ( registerForm.get('rePassword')?.getError('mismatch') ){
+                            <li>Passwords do not match</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <div>
+            <label for="phone" class="main-label">Phone Number</label>
+            <input formControlName="phone" type="tel" id="phone" class="main-input" placeholder="01xxxxxxxxx"
+                required />
+
+            @if( registerForm.get('phone')?.errors && registerForm.get('phone')?.touched ) {
+            <div class="flex px-3 py-2 mt-0.5 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-1.5 list-disc list-inside">
+                        @if(registerForm.get('phone')?.getError('required')) {
+                        <li>Phone input is required</li>
+                        }
+                        @if ( registerForm.get('phone')?.getError('pattern') ){
+                        <li>Please enter valid phone number</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            }
+        </div>
+
+        <div class="pt-2 mb-3">
+            <button  [disabled]="isLoading()" type="submit"
+                class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-bold rounded-lg text-sm px-5 py-3 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg">
+                Register Now
+                @if(isLoading()){
+                    <span>
+                        <i class="fas fa-spinner animated-spin"></i>
+                    </span>
+                }
+            </button>
+
+            @if(errorMessage()){
+
+            <div class="flex px-3 py-4 mt-2 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <p>{{errorMessage()}}</p>
+
+                </div>
+            </div>
+
+            }
+        </div>
+    </form>
+</section>

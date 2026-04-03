@@ -1,0 +1,51 @@
+<section class="py-16 ">
+    <div class="container xl:w-[95%]">
+
+        <h2 class="text-2xl text-green-600 font-medium text-center ">shop All produts</h2>
+
+
+        <div class="my-6 w-1/2 mx-auto">
+
+            <input type="search" id="search" class="main-input" placeholder="seach By  product Title....."
+                [(ngModel)]="text" />
+
+        </div>
+
+
+
+
+
+
+        <div class="parent  mt-6 gap-3 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4  xl:grid-cols-5">
+            @for (product of Productlist() | paginate:pagination | search : text ; track product.id) {
+            <app-card [cardproduct]="product"></app-card>
+            }
+            @empty {
+            <div class="w-full flex justify-center items-center mt-10">
+
+                <div class="text-center">
+                    <p class="text-gray-500 text-lg font-medium">
+                        No Data Found
+                    </p>
+
+                    <p class="text-gray-400 text-sm mt-2">
+                        There is no data to display right now.
+                    </p>
+                </div>
+
+            </div>
+            }
+
+        </div>
+
+        <div class="mt-6 flex flex-wrap justify-center my-pagination ">
+            <pagination-controls id="products" (pageChange)="pageChanged($event)">
+            </pagination-controls>
+
+        </div>
+
+
+
+
+    </div>
+</section>

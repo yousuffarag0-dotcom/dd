@@ -1,0 +1,86 @@
+<section
+    class="max-w-xl mx-auto mt-16 p-8 bg-white border border-gray-200 rounded-2xl shadow-xl dark:bg-gray-800 dark:border-gray-700">
+
+    <div class="mb-8 text-center">
+        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">
+           Login   <span class="text-green-600">Now</span>
+        </h2>
+        <p class="text-gray-500 dark:text-gray-400 mt-2">Join us today! Please enter your details.</p>
+    </div>
+
+    <form class="space-y-5" [formGroup]="LoginForm" (ngSubmit)="submitLoginForm()">
+        <div>
+            <label for="email" class="main-label">Email Address</label>
+            <input formControlName="email" type="email" id="email" class="main-input" placeholder="name@company.com"
+                required />
+
+            @if( LoginForm.get('email')?.errors && LoginForm.get('email')?.touched ) {
+            <div class="flex px-3 py-2 mt-0.5 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-1.5 list-disc list-inside">
+                        @if(LoginForm.get('email')?.getError('required')) {
+                        <li>Email input is required</li>
+                        }
+                        @if ( LoginForm.get('email')?.getError('email') ){
+                        <li>Please enter valid email address</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            }
+        </div>
+
+        <div class="grid md:grid-cols-2 md:gap-4">
+            <div>
+                <label for="password" class="main-label">Password</label>
+                <input formControlName="password" type="password" id="password" class="main-input"
+                    placeholder="••••••••" required />
+
+                @if( LoginForm.get('password')?.errors && LoginForm.get('password')?.touched ) {
+                <div class="flex px-3 py-2 mt-0.5 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                    <span class="sr-only">Danger</span>
+                    <div>
+                        <ul class="mt-1.5 list-disc list-inside">
+                            @if(LoginForm.get('password')?.getError('required')) {
+                            <li>Password input is required</li>
+                            }
+                            @if ( LoginForm.get('password')?.getError('pattern') ){
+                            <li>Password is not valid</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                }
+            </div>
+
+
+        </div>
+
+
+
+        <div class="pt-2 mb-3">
+            <button   type="submit"
+                class="w-full text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-bold rounded-lg text-sm px-5 py-3 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 shadow-lg">
+                Register Now
+                @if(isLoading()){
+                    <span>
+                        <i class="fas fa-spinner animated-spin"></i>
+                    </span>
+                }
+            </button>
+
+            @if(errorMessage()){
+
+            <div class="flex px-3 py-4 mt-2 text-base text-red-800 rounded-xs bg-red-100" role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <p>{{errorMessage()}}</p>
+
+                </div>
+            </div>
+
+            }
+        </div>
+    </form>
+</section>
